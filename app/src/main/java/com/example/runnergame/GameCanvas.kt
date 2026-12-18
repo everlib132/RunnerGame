@@ -43,7 +43,16 @@ fun GameCanvas(
         }
 
 // 화면 여백 배경색
-        drawRect(color = Color(0xFF263238))
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(
+                    Color(0xFF74B9FF),
+                    Color(0xFF74B9FF),
+                    Color(0xFFC49A6C),
+                    Color(0xFFC49A6C)
+                )
+            )
+        )
 
         translate(
             left = offsetX,
