@@ -23,7 +23,7 @@ fun GameScreen(
         mutableStateOf(GameState())
     }
 
-    LaunchedEffect(gameState.status) {
+    LaunchedEffect(gameState) {
         if (gameState.status == GameStatus.PLAYING) {
             Log.d("GameLoop", "START")
 
