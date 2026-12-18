@@ -44,9 +44,15 @@ fun updateGame(
         playerVelocityY = 0f
     }
 
+    // 게임 진행 시간에 따른 난이도 증가
+    val obstacleSpeed = (
+            GameConfig.OBSTACLE_SPEED +
+                    elapsedTime * GameConfig.SPEED_INCREASE
+            ).coerceAtMost(GameConfig.MAX_OBSTACLE_SPEED)
+
     // 장애물 이동
     var obstacleX = state.obstacleX -
-            GameConfig.OBSTACLE_SPEED * deltaTime
+            obstacleSpeed * deltaTime
 
     // 장애물 재등장
     if (obstacleX + GameConfig.OBSTACLE_WIDTH < 0f) {

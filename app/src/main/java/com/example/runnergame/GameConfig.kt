@@ -15,4 +15,7 @@ object GameConfig {
     const val OBSTACLE_WIDTH = 80f
     const val OBSTACLE_HEIGHT = 120f
     const val OBSTACLE_SPEED = 500f
+
+    const val MAX_OBSTACLE_SPEED = 800f
+    const val SPEED_INCREASE = 10f
 }

@@ -71,15 +71,25 @@ fun GameScreen(
                 }
         )
 
-        Text(
-            text = "SCORE: ${gameState.score}",
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color.Black,
+        Column(
             modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(24.dp)
-        )
+                .align(Alignment.TopStart)
+                .padding(20.dp)
+        ) {
+            Text(
+                text = "SCORE",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF37474F)
+            )
+
+            Text(
+                text = gameState.score.toString(),
+                fontSize = 36.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF263238)
+            )
+        }
 
         when (gameState.status) {
             GameStatus.READY -> {
