@@ -10,6 +10,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.util.Log
+import kotlinx.coroutines.isActive
 
 @Composable
 fun GameScreen(
@@ -17,6 +19,38 @@ fun GameScreen(
 ) {
     var gameState by remember {
         mutableStateOf(GameState())
+    }
+
+    LaunchedEffect(gameState.status) {
+        if (gameState.status == GameStatus.PLAYING) {
+            Log.d("GameLoop", "START")
+
+            try {
+                var previousTime = withFrameNanos { it }
+
+                while (isActive &&
+                    gameState.status == GameStatus.PLAYING
+                ) {
+                    val currentTime = withFrameNanos { it }
+
+                    val deltaTime = (
+                            (currentTime - previousTime) /
+                                    1_000_000_000f
+                            ).coerceIn(0f, 0.05f)
+
+                    previousTime = currentTime
+
+                    if (gameState.status == GameStatus.PLAYING) {
+                        gameState = updateGame(
+                            gameState,
+                            deltaTime
+                        )
+                    }
+                }
+            } finally {
+                Log.d("GameLoop", "STOP")
+            }
+        }
     }
 
     Box(

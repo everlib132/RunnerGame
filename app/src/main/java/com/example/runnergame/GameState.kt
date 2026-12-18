@@ -21,3 +21,23 @@ data class GameState(
 
     val elapsedTime: Float = 0f
 )
+
+fun updateGame(
+    state: GameState,
+    deltaTime: Float
+): GameState {
+    val elapsedTime = state.elapsedTime + deltaTime
+
+    var obstacleX = state.obstacleX -
+            GameConfig.OBSTACLE_SPEED * deltaTime
+
+    if (obstacleX + GameConfig.OBSTACLE_WIDTH < 0f) {
+        obstacleX = GameConfig.WORLD_WIDTH
+    }
+
+    return state.copy(
+        obstacleX = obstacleX,
+        elapsedTime = elapsedTime,
+        score = elapsedTime.toInt()
+    )
+}
