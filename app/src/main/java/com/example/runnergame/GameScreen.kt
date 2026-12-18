@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.util.Log
 import kotlinx.coroutines.isActive
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 
 @Composable
 fun GameScreen(
@@ -58,7 +60,15 @@ fun GameScreen(
     ) {
         GameCanvas(
             state = gameState,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier
+                .fillMaxSize()
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onTap = {
+                            gameState = jump(gameState)
+                        }
+                    )
+                }
         )
 
         Text(
