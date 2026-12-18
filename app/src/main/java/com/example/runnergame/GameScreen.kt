@@ -33,24 +33,15 @@ fun GameScreen(
             Log.d("GameLoop", "START")
 
             try {
-                var previousTime = withFrameNanos { it }
-
                 while (isActive &&
                     gameState.status == GameStatus.PLAYING
                 ) {
-                    val currentTime = withFrameNanos { it }
-
-                    val deltaTime = (
-                            (currentTime - previousTime) /
-                                    1_000_000_000f
-                            ).coerceIn(0f, 0.05f)
-
-                    previousTime = currentTime
+                    delay(16L)
 
                     if (gameState.status == GameStatus.PLAYING) {
                         gameState = updateGame(
                             gameState,
-                            deltaTime
+                            0.016f
                         )
 
                         updateCount++
