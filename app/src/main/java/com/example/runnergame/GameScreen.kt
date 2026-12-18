@@ -14,8 +14,6 @@ import android.util.Log
 import kotlinx.coroutines.isActive
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
-import android.os.SystemClock
-import kotlinx.coroutines.delay
 
 @Composable
 fun GameScreen(
@@ -27,34 +25,32 @@ fun GameScreen(
 
     LaunchedEffect(gameState.status) {
         if (gameState.status == GameStatus.PLAYING) {
-            val startTime = SystemClock.elapsedRealtime()
-            var updateCount = 0
-
             Log.d("GameLoop", "START")
 
             try {
+                var previousTime = withFrameNanos { it }
+
                 while (isActive &&
                     gameState.status == GameStatus.PLAYING
                 ) {
-                    delay(16L)
+                    val currentTime = withFrameNanos { it }
+
+                    val deltaTime = (
+                            (currentTime - previousTime) /
+                                    1_000_000_000f
+                            ).coerceIn(0f, 0.05f)
+
+                    previousTime = currentTime
 
                     if (gameState.status == GameStatus.PLAYING) {
                         gameState = updateGame(
                             gameState,
-                            0.016f
+                            deltaTime
                         )
-
-                        updateCount++
                     }
                 }
             } finally {
-                val realTime =
-                    SystemClock.elapsedRealtime() - startTime
-
                 Log.d("GameLoop", "STOP")
-                Log.d("GameLoop", "Real Time: ${realTime}ms")
-                Log.d("GameLoop", "Game Time: ${gameState.elapsedTime}s")
-                Log.d("GameLoop", "Update Count: $updateCount")
             }
         }
     }
