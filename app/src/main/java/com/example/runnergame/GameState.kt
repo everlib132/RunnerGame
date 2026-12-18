@@ -53,7 +53,21 @@ fun updateGame(
         obstacleX = GameConfig.WORLD_WIDTH
     }
 
+    // 캐릭터와 장애물 충돌 판정
+    val isCollision = checkCollision(
+        playerY,
+        obstacleX
+    )
+
+    // 게임 진행 상태 결정
+    val status = if (isCollision) {
+        GameStatus.GAME_OVER
+    } else {
+        state.status
+    }
+
     return state.copy(
+        status = status,
         playerY = playerY,
         playerVelocityY = playerVelocityY,
         obstacleX = obstacleX,
@@ -77,4 +91,25 @@ fun jump(state: GameState): GameState {
     }
 
     return state
+}
+
+fun checkCollision(
+    playerY: Float,
+    obstacleX: Float
+): Boolean {
+    val playerLeft = GameConfig.PLAYER_X
+    val playerRight = playerLeft + GameConfig.PLAYER_SIZE
+    val playerTop = playerY
+    val playerBottom = playerTop + GameConfig.PLAYER_SIZE
+
+    val obstacleLeft = obstacleX
+    val obstacleRight = obstacleLeft + GameConfig.OBSTACLE_WIDTH
+    val obstacleTop =
+        GameConfig.GROUND_Y - GameConfig.OBSTACLE_HEIGHT
+    val obstacleBottom = GameConfig.GROUND_Y
+
+    return playerLeft < obstacleRight &&
+            playerRight > obstacleLeft &&
+            playerTop < obstacleBottom &&
+            playerBottom > obstacleTop
 }
