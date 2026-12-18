@@ -14,6 +14,9 @@ import android.util.Log
 import kotlinx.coroutines.isActive
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 
 @Composable
 fun GameScreen(
@@ -21,6 +24,41 @@ fun GameScreen(
 ) {
     var gameState by remember {
         mutableStateOf(GameState())
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE ||
+                event == Lifecycle.Event.ON_RESUME ||
+                event == Lifecycle.Event.ON_STOP
+            ) {
+                Log.d(
+                    "GameLoop",
+                    "Lifecycle: $event, Status: ${gameState.status}"
+                )
+            }
+
+            if (event == Lifecycle.Event.ON_PAUSE &&
+                gameState.status == GameStatus.PLAYING
+            ) {
+                gameState = gameState.copy(
+                    status = GameStatus.PAUSED
+                )
+
+                Log.d(
+                    "GameLoop",
+                    "AUTO_PAUSE: ${gameState.status}"
+                )
+            }
+        }
+
+        lifecycleOwner.lifecycle.addObserver(observer)
+
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
     }
 
     LaunchedEffect(gameState.status) {
